@@ -3285,6 +3285,14 @@ Así que el binario de ffmpeg se identifica por dos commits permanentes
 versión y la URL de cada una de sus **77 dependencias**— y los dos árboles
 se archivan en una release propia, `sources-ffmpeg-n7.1.5`.
 
+**Desde el 2026-12-11 esa release guarda también el binario de BtbN** tal
+cual (`ffmpeg-n7.1.5-12-…-linux64-gpl-7.1.tar.xz`, el mismo `ffmpeg` y
+`ffprobe` byte a byte que lleva la imagen, con su sha256 en las notas).
+BtbN dejó de compilar la rama 7.1 en agosto de 2026, así que nuestro pin es
+el último build 7.1 que publicará, y el día que lo pode el Dockerfile solo
+tiene que cambiar de URL. Subir un asset o editar las notas no dispara
+`publish-docker.yml`, que escucha solo `published`.
+
 Dos cuidados al crearla, los dos comprobados en vivo:
 
 - **`--latest=false`.** `GET /api/version/check-updates` consultaba
@@ -4291,8 +4299,10 @@ Lo que decide el Dockerfile, y cómo se prueba:
   dovi_tool está además en el `build.args` del compose, que gana al del
   Dockerfile.
 - **BtbN guarda 24 builds mensuales** (`util/prunetags.sh`), así que el pin de
-  ffmpeg de julio de 2026 caduca hacia agosto de 2028: antes hay que moverlo o
-  subir el tarball a la release `sources-ffmpeg-n7.1.5`.
+  ffmpeg de julio de 2026 caduca hacia agosto de 2028. No hay otro más nuevo
+  de la rama 7.1 (BtbN la dejó en agosto de 2026), y por eso el tarball está
+  también en la release `sources-ffmpeg-n7.1.5` desde el 2026-12-11: ese día
+  se cambia la URL del Dockerfile por la de esa release.
 - **La imagen candidata se puede construir en CI**: el workflow
   `imagen-candidata.yml` construye la imagen al subir una rama
   `candidata/**` y la deja como artefacto del run (un tar de `docker save`),

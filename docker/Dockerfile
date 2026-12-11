@@ -136,8 +136,11 @@ LABEL dovi_tool.version="${DOVI_TOOL_VERSION}"
 # **BtbN BORRA sus autobuilds diarios y solo conserva el ÚLTIMO DE CADA MES**,
 # y de esos, los 24 más recientes (`util/prunetags.sh`: KEEP_LATEST=14,
 # KEEP_MONTHLY=24). Este pin, el de julio de 2026, desaparece hacia agosto de
-# 2028: antes hay que cambiarlo o subir el tarball a nuestra release de
-# fuentes.
+# 2028, y es el último 7.1 que habrá: BtbN dejó de compilar esa rama en agosto
+# de 2026 (desde entonces solo 8.1 y 9.x). Por eso el mismo tarball está desde
+# el 2026-12-11 en nuestra release de fuentes, `sources-ffmpeg-n7.1.5`, con su
+# sha256 en las notas: el día que BtbN lo pode basta con cambiar la URL de
+# abajo por la de esa release.
 # Medido el 2026-09-09 sobre las 35 releases vivas de su repositorio: las que
 # aún tienen assets de la línea 7.1 son 2026-07-31, 06-30, 05-31, 04-30,
 # 03-31, 02-28… todas fin de mes. El pin anterior era `2026-08-16-13-00`, un
@@ -148,7 +151,7 @@ LABEL dovi_tool.version="${DOVI_TOOL_VERSION}"
 # Regla: pinear SIEMPRE al último autobuild del mes. Es el único que sobrevive.
 #
 # Se mantiene la línea 7.1.5, la misma con la que se validó el pipe de la Fase
-# A: cambiar de rama mayor (8.1 o 9.0, las que BtbN construye ahora) es tocar
+# A: cambiar de rama mayor (8.1 o 9.x, las que BtbN construye ahora) es tocar
 # el binario del que depende el paso íntegro del HEVC y del RPU, y eso no se
 # hace de rebote para arreglar un build.
 #
