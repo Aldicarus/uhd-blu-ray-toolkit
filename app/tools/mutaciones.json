@@ -6976,5 +6976,59 @@
   "modulos": [
    "test_montaje_del_iso"
   ]
+ },
+ {
+  "id": "T9L-1 la Fase B vuelve a contar la ruta del FEL a un disco MEL",
+  "fichero": "app/phases/cmv40_pipeline.py",
+  "viejo": "            implication = tr(resolve_plan(session).inject.plan_key)\n",
+  "nuevo": "            implication = tr('cmv40_strategy.plan_f_p7fel_merge')\n",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
+ },
+ {
+  "id": "T9L-2 la Fase F vuelve a decir que el MKV conserva el perfil del merge",
+  "fichero": "app/i18n/es.json",
+  "viejo": "(el RPU del merge lo conserva)",
+  "nuevo": "(se conserva en el output)",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
+ },
+ {
+  "id": "T9L-3 el RPU del MKV final vuelve al paréntesis vacío",
+  "fichero": "app/phases/cmv40_pipeline.py",
+  "viejo": "profile=rpu_info.profile, capa=_capa(rpu_info.el_type),",
+  "nuevo": "profile=rpu_info.profile, capa=f' ({rpu_info.el_type})',",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
+ },
+ {
+  "id": "T9L-4 la validación DV vuelve al paréntesis vacío",
+  "fichero": "app/phases/cmv40_pipeline.py",
+  "viejo": "profile=result_info.profile, capa=_capa(result_info.el_type),",
+  "nuevo": "profile=result_info.profile, capa=f' ({result_info.el_type})',",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
+ },
+ {
+  "id": "T9L-5 el RPU analizado de la Fase A vuelve al paréntesis vacío",
+  "fichero": "app/phases/cmv40_pipeline.py",
+  "viejo": "profile=dovi_info.profile, capa=_capa(dovi_info.el_type),",
+  "nuevo": "profile=dovi_info.profile, capa=f' ({dovi_info.el_type})',",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
+ },
+ {
+  "id": "T9L-6 la capa se escribe aunque no haya",
+  "fichero": "app/phases/cmv40_pipeline.py",
+  "viejo": "    return f\" ({el_type})\" if el_type else \"\"\n",
+  "nuevo": "    return f\" ({el_type or ''})\"\n",
+  "modulos": [
+   "test_cmv40_el_log_dice_lo_que_sale"
+  ]
  }
 ]

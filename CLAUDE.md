@@ -4454,7 +4454,7 @@ versión) y las 46 comprobaciones de su Fase C en verde.
 ### La auditoría de la suite del 2026-10-17: lo que cambió en cómo se prueba
 
 Con **38 mutaciones** propuestas por Codex aplicadas A LA VEZ, los 3.117 tests
-de entonces seguían en verde. Hoy hay **773 mutaciones** en
+de entonces seguían en verde. Hoy hay **779 mutaciones** en
 `app/tools/mutaciones.json` —las 42 de la auditoría que siguen aplicando, más
 una por cada arreglo que salió de ella, las de la pestaña Multiplexar, las
 `T5R-*` de la pasada de registro a toda la app, las `T2R-*`/`T2F-*`/`T4A-*`
@@ -4463,8 +4463,9 @@ las `T5X-*` de la revisión de Codex previa a la v3.5.0, las `T7*` de lo
 que enseñaron las capturas de la portada (los comandos citados del log, los
 números en su idioma, textos y dos piezas de la interfaz), las `T6V-*` de la
 regresión real y de la base 24.04, las `T8D-*` del alemán, las `T9E-*`
-de los errores de mkvmerge que no se veían y las `T9V-*` de la elección de
-versión— y
+de los errores de mkvmerge que no se veían, las `T9V-*` de la elección de
+versión, la `T9M-1` del ISO que el kernel no lee y las `T9L-*` del log de
+CMv4.0 que contaba otro MKV— y
 `app/tools/mutar.py` las caza todas. Lo que se aprendió, por orden de cuántas veces se repitió:
 
 - **Se probaba que algo PASA, no la frontera en que deja de pasar.** Umbrales
