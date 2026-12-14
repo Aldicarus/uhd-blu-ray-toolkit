@@ -369,6 +369,15 @@ def _et() -> str:
     return f"[{e}] " if e else ""
 
 
+def _capa(el_type) -> str:
+    """`" (FEL)"` detrás del número de Profile, o nada sin capa de mejora.
+
+    Un RPU Profile 8 no tiene `el_type`, y la plantilla con el paréntesis
+    fijo escribía «Profile 8 ()» en la validación de todo MKV single-layer.
+    """
+    return f" ({el_type})" if el_type else ""
+
+
 _cancel_check: contextvars.ContextVar = contextvars.ContextVar(
     "cmv40_cancel_check", default=None)
 
@@ -2209,7 +2218,7 @@ async def run_phase_a_analyze_source(
 
     if log_callback:
         await log_callback(
-            _et() + tr('cmv40_pipeline.rpu_analizado_profile_cm_frames', profile=dovi_info.profile, el_type=dovi_info.el_type, cm_version=dovi_info.cm_version, frame_count=dovi_info.frame_count)
+            _et() + tr('cmv40_pipeline.rpu_analizado_profile_cm_frames', profile=dovi_info.profile, capa=_capa(dovi_info.el_type), cm_version=dovi_info.cm_version, frame_count=dovi_info.frame_count)
         )
         # Resumen del workflow detectado. Sin predicciones de fases futuras —
         # cuando llegue cada fase ya dirá qué va a hacer según el target real.
@@ -2241,7 +2250,7 @@ def _detect_workflow(dovi_info: DoviInfo) -> str:
     if profile == 8:
         return "p8"
     raise RuntimeError(
-        tr('cmv40_pipeline.perfil_dv_no_soportado_profile_soportados', profile=profile, el_type=el_type)
+        tr('cmv40_pipeline.perfil_dv_no_soportado_profile_soportados', profile=profile, capa=_capa(el_type))
     )
 
 
@@ -2867,48 +2876,14 @@ async def _analyze_target_rpu(
             await log_callback(
                 _et() + tr('cmv40_pipeline.gates_que_no_pasan', failing=', '.join(failing))
             )
-        # Resultado con implicación para las siguientes fases — depende del
-        # source_workflow + target_type porque Fase F elige ruta segun la
-        # combinacion (drop-in / direct-inject / merge).
-        sw = session.source_workflow or "p7_fel"
+        # La ruta que la confianza deja decidida, con el MISMO texto que la
+        # Fase F anunciará en su `📋 Plan`: sale de `cmv40_strategy`, no de
+        # una cascada propia. La que había aquí repetía la matriz a mano y
+        # divergía de ella: un disco P7 MEL con un bin P7 MEL leía «source P7
+        # FEL … preservando la FEL. Resultado: P7 FEL» y el MKV salía P8.1
+        # (Spider-Man: Brand New Day, 2026-12-11).
         if session.target_trust_ok:
-            if session.target_type == "trusted_p7_fel_final":
-                if sw == "p7_fel":
-                    implication = (
-                        tr('cmv40_pipeline.bin_p7_fel_cmv4_0_source_p7')
-                    )
-                else:
-                    implication = (
-                        tr('cmv40_pipeline.bin_p7_fel_cmv4_0_source_p1', p1=sw.upper())
-                    )
-            elif session.target_type == "trusted_p7_mel_final":
-                if sw == "p7_mel":
-                    implication = (
-                        tr('cmv40_pipeline.bin_p7_mel_cmv4_0_source_p7')
-                    )
-                elif sw == "p7_fel":
-                    implication = (
-                        tr('cmv40_pipeline.bin_p7_mel_cmv4_0_source_p7')
-                    )
-                else:  # p8
-                    implication = (
-                        tr('cmv40_pipeline.bin_p7_mel_cmv4_0_source_p8')
-                    )
-            elif session.target_type == "trusted_p8_source":
-                if sw == "p7_fel":
-                    implication = (
-                        tr('cmv40_pipeline.bin_p8_retail_cmv4_0_source_p7')
-                    )
-                elif sw == "p7_mel":
-                    implication = (
-                        tr('cmv40_pipeline.bin_p8_retail_cmv4_0_source_p7')
-                    )
-                else:  # p8
-                    implication = (
-                        tr('cmv40_pipeline.bin_p8_retail_cmv4_0_source_p8')
-                    )
-            else:
-                implication = tr('cmv40_pipeline.se_salta_la_revision_manual_del_chart')
+            implication = tr(resolve_plan(session).inject.plan_key)
             await log_callback(
                 _et() + '🎯 Resultado' + tr('cmv40_pipeline.target_clasificado_como_trusted_gates_ok', target_type=session.target_type, implication=implication)
             )
@@ -5605,7 +5580,7 @@ async def run_phase_h_validate(
 
                 await _log(
             log_callback,
-                    _et() + tr('cmv40_pipeline.rpu_del_mkv_final_profile_cm', profile=rpu_info.profile, el_type=rpu_info.el_type, cm_version=rpu_info.cm_version, frame_count=rpu_info.frame_count)
+                    _et() + tr('cmv40_pipeline.rpu_del_mkv_final_profile_cm', profile=rpu_info.profile, capa=_capa(rpu_info.el_type), cm_version=rpu_info.cm_version, frame_count=rpu_info.frame_count)
                 )
 
                 # ── Validación rigurosa: frame count del RPU vs expected ──
@@ -5686,7 +5661,7 @@ async def run_phase_h_validate(
             )
             await _log(
             log_callback,
-                _et() + tr('cmv40_pipeline.validacion_dv_ok_rpu_completo_verificado', profile=result_info.profile, el_type=result_info.el_type, cm_version=result_info.cm_version, frame_count=result_info.frame_count)
+                _et() + tr('cmv40_pipeline.validacion_dv_ok_rpu_completo_verificado', profile=result_info.profile, capa=_capa(result_info.el_type), cm_version=result_info.cm_version, frame_count=result_info.frame_count)
             )
 
     # Validar pistas con mkvmerge -J (común a ambos paths)

@@ -447,6 +447,19 @@ EXCEPCIONES: dict[str, str] = {
     "Source y target tienen exactamente el mismo número de frames — condición crítica para que el RPU se inyecte alineado escena a escena.":
         "el gate cuenta FRAMES y la inyección del RPU es frame a frame, que "
         "es como lo llama el resto de la app",
+    # ── Un RPU sin capa de mejora (Profile 8, o un P5 rechazado) se escribía
+    #    «Profile 8 ()»: la plantilla llevaba el paréntesis fijo. Hoy la capa
+    #    va entera en un parámetro y sin capa no se escribe nada (2026-12-14,
+    #    el log de Spider-Man: Brand New Day).
+    "Perfil DV no soportado: Profile ⟦⟧ ( ⟦⟧ ). Soportados: P7 FEL, P7 MEL, P8.x":
+        "el paréntesis de la capa va dentro del parámetro: «Profile 5» sin "
+        "paréntesis vacío",
+    "[Fase H] RPU del MKV final: Profile ⟦⟧ ( ⟦⟧ ), CM ⟦⟧ , ⟦⟧ frames":
+        "el paréntesis de la capa va dentro del parámetro: un MKV "
+        "single-layer sale «Profile 8, CM v4.0»",
+    "[Fase H] ✓ Validación DV OK (RPU completo verificado): Profile ⟦⟧ ( ⟦⟧ ), CM ⟦⟧ , ⟦⟧ frames":
+        "el paréntesis de la capa va dentro del parámetro: un MKV "
+        "single-layer sale «Profile 8, CM v4.0»",
 }
 
 # ── La pasada de registro preciso a toda la app y la reescritura del manual
